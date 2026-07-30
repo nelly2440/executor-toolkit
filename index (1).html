@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The First 30 Days — Executor Toolkit</title>
+<meta name="description" content="A clear, ordered toolkit for settling an estate: checklists, ready-to-send letters, an accounting tracker, and communication scripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --navy-deep: #142943;
+    --gold: #B08D57;
+    --gold-light: #D9C7A3;
+    --cream: #FAF8F4;
+    --paper: #FFFFFF;
+    --ink: #2B2B2B;
+    --ink-soft: #5B5B5B;
+    --line: #E4DFD4;
+    --radius: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Public Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif { font-family: 'Source Serif 4', serif; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 1.05rem;
+    letter-spacing: 0.01em; color: var(--navy);
+  }
+  .brand .mark {
+    width: 30px; height: 30px; border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--gold); font-weight: 700;
+  }
+  .topbar .quiz-link {
+    font-size: 0.85rem; color: var(--navy); text-decoration: none;
+    border-bottom: 1px solid var(--gold-light); padding-bottom: 2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 56px 0 84px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 4vw, 3.05rem); line-height: 1.12; font-weight: 600; color: var(--navy-deep);
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p.lead {
+    margin-top: 22px; font-size: 1.12rem; color: var(--ink-soft); max-width: 46ch;
+  }
+  .hero .stat-line {
+    margin-top: 20px; font-size: 0.95rem; color: var(--navy); font-weight: 500;
+  }
+  .cta-row { margin-top: 34px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: #fff; text-decoration: none;
+    padding: 16px 30px; font-weight: 600; font-size: 1rem; border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--navy-deep); transform: translateY(-1px); }
+  .btn-primary .price { color: var(--gold-light); }
+  .link-secondary {
+    font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line);
+  }
+  .link-secondary:hover { color: var(--navy); border-color: var(--gold); }
+
+  /* Hero visual: stacked document mock */
+  .doc-stack { position: relative; height: 380px; }
+  .doc-card {
+    position: absolute; width: 300px; background: var(--paper);
+    border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(31,58,95,0.28);
+    border-radius: 2px; padding: 26px 24px;
+  }
+  .doc-card.back { top: 8px; left: 38px; transform: rotate(4deg); opacity: 0.55; }
+  .doc-card.mid  { top: 26px; left: 14px; transform: rotate(-3deg); opacity: 0.8; }
+  .doc-card.front{ top: 46px; left: 0; transform: rotate(1deg); }
+  .doc-card .doc-eyebrow { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px;}
+  .doc-card h4 { font-family: 'Source Serif 4', serif; font-size: 1.05rem; color: var(--navy-deep); margin-bottom: 14px; }
+  .doc-card .fake-line { height: 8px; background: var(--line); border-radius: 2px; margin-bottom: 9px; }
+  .doc-card .fake-line.short { width: 60%; }
+  .doc-card .fake-check { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:0.78rem; color: var(--ink-soft);}
+  .doc-card .fake-check .box { width:12px;height:12px;border:1.4px solid var(--gold); flex-shrink:0; }
+
+  /* ---------- Section shared ---------- */
+  section { padding: 72px 0; }
+  .section-head { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+  .section-head .eyebrow { display:block; }
+  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy-deep); font-weight: 600; line-height: 1.2; }
+  .section-head p { margin-top: 14px; color: var(--ink-soft); font-size: 1.02rem; }
+
+  /* ---------- What's inside ---------- */
+  .inside { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .item-list { display: flex; flex-direction: column; }
+  .item-row {
+    display: grid; grid-template-columns: 90px 1fr 140px; gap: 24px; align-items: start;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-row .num { font-family: 'Source Serif 4', serif; font-size: 1.6rem; color: var(--gold-light); font-weight: 600; }
+  .item-row h3 { font-size: 1.12rem; color: var(--navy-deep); font-weight: 600; margin-bottom: 6px; }
+  .item-row p { color: var(--ink-soft); font-size: 0.95rem; }
+  .item-row .value { text-align: right; font-size: 0.85rem; color: var(--ink-soft); align-self: center; }
+  .item-row .value strong { display:block; font-size:1rem; color: var(--navy); font-family:'Source Serif 4', serif; }
+  .stack-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; margin-top: 6px;
+  }
+  .stack-total .label { font-size: 0.95rem; color: var(--ink-soft); }
+  .stack-total .price-block { text-align: right; }
+  .stack-total .was { font-size: 0.9rem; color: var(--ink-soft); text-decoration: line-through; margin-right: 10px; }
+  .stack-total .now { font-family: 'Source Serif 4', serif; font-size: 2rem; color: var(--navy-deep); font-weight: 700; }
+
+  /* ---------- Not-a-PDF section ---------- */
+  .angle { }
+  .angle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .angle-copy h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--navy-deep); font-weight: 600; line-height: 1.25; }
+  .angle-copy p { margin-top: 16px; color: var(--ink-soft); }
+  .angle-copy .quiz-cta {
+    margin-top: 24px; display: inline-flex; align-items: center; gap: 10px;
+    color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 3px;
+  }
+  .compare { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .compare-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .compare-col { padding: 22px 24px; }
+  .compare-col.bad { color: var(--ink-soft); border-right: 1px solid var(--line); }
+  .compare-col.good { color: var(--navy-deep); background: #F6F1E7; }
+  .compare-head { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .compare-col.bad .compare-head { color: #A08F6E; }
+  .compare-col.good .compare-head { color: var(--gold); }
+  .compare-col p { font-size: 0.92rem; }
+  .compare-row + .compare-row { border-top: 1px solid var(--line); }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--paper); border-top: 1px solid var(--line); }
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  details summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600; color: var(--navy-deep); font-size: 1.02rem;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: '+'; color: var(--gold); font-size: 1.3rem; font-weight: 400; margin-left: 20px; flex-shrink:0;
+  }
+  details[open] summary::after { content: '–'; }
+  details p { margin-top: 12px; color: var(--ink-soft); font-size: 0.96rem; max-width: 62ch; }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta { background: var(--navy-deep); color: #fff; text-align: center; }
+  .final-cta h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 600; color: #fff; }
+  .final-cta p { margin-top: 14px; color: #C9D2DC; max-width: 50ch; margin-left:auto; margin-right:auto; }
+  .final-cta .btn-primary { margin-top: 30px; background: var(--gold); color: var(--navy-deep); }
+  .final-cta .btn-primary:hover { background: var(--gold-light); }
+  .guarantee { margin-top: 18px; font-size: 0.85rem; color: #93A2B4; }
+
+  footer { padding: 34px 0; text-align: center; font-size: 0.82rem; color: var(--ink-soft); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .angle-grid, .compare-row { grid-template-columns: 1fr; }
+    .doc-stack { height: 300px; margin-top: 20px; }
+    .doc-card { width: 82%; }
+    .item-row { grid-template-columns: 50px 1fr; }
+    .item-row .value { grid-column: 2; text-align:left; margin-top: 6px; }
+    .compare-col.bad { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap topbar">
+  <div class="brand"><span class="mark">E</span> The First 30 Days</div>
+  <a class="quiz-link" data-role="quiz-link" href="https://form.jotform.com/262025256495055">Not sure yet? Take the free 60-second quiz →</a>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For the person who just became executor</span>
+      <h1>You don't have to <em>figure this out</em> alone.</h1>
+      <p class="lead">Settling an estate means roughly 570 hours of admin work across a dozen institutions that don't talk to each other. This toolkit turns that into an ordered plan, with the letters already written for you.</p>
+      <div class="stat-line">Used by families settling estates in all 50 states.</div>
+      <div class="cta-row">
+        <a class="btn-primary" href="#buy-now">Get the Complete Toolkit <span class="price">— $27</span></a>
+        <a class="link-secondary" href="#whats-inside">See what's inside ↓</a>
+      </div>
+    </div>
+    <div class="doc-stack">
+      <div class="doc-card back">
+        <div class="doc-eyebrow">Accounting Tracker</div>
+        <h4>Estate Assets</h4>
+        <div class="fake-line"></div><div class="fake-line short"></div><div class="fake-line"></div>
+      </div>
+      <div class="doc-card mid">
+        <div class="doc-eyebrow">Letter Pack</div>
+        <h4>Bank Notification</h4>
+        <div class="fake-line"></div><div class="fake-line"></div><div class="fake-line short"></div>
+      </div>
+      <div class="doc-card front">
+        <div class="doc-eyebrow">Checklist</div>
+        <h4>First 30 Days</h4>
+        <div class="fake-check"><span class="box"></span> Order death certificates</div>
+        <div class="fake-check"><span class="box"></span> File will with probate court</div>
+        <div class="fake-check"><span class="box"></span> Open estate bank account</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="inside" id="whats-inside">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What's actually in the box</span>
+      <h2>Four tools, built to be used the same week you get them</h2>
+      <p>Not four things to read — four things that tell you exactly what to do next.</p>
+    </div>
+    <div class="item-list">
+      <div class="item-row">
+        <div class="num">01</div>
+        <div><h3>The First 30 Days Checklist</h3><p>An ordered, dated checklist covering the first 24 hours, week one, and weeks two through four — so you always know the next right step.</p></div>
+        <div class="value">$9 value</div>
+      </div>
+      <div class="item-row">
+        <div class="num">02</div>
+        <div><h3>The Notification Letter Pack</h3><p>12 ready-to-send letters for banks, lenders, utilities, insurers, credit bureaus, and more. Fill in the brackets — don't write these from scratch.</p></div>
+        <div class="value">$12 value</div>
+      </div>
+      <div class="item-row">
+        <div class="num">03</div>
+        <div><h3>The Estate Accounting Tracker</h3><p>A spreadsheet for assets, liabilities, transactions, and beneficiary distributions — the exact record a probate court will want to see.</p></div>
+        <div class="value">$14 value</div>
+      </div>
+      <div class="item-row">
+        <div class="num">04</div>
+        <div><h3>Beneficiary Communication Scripts</h3><p>Exact wording for the hard conversations — early distribution requests, delays, disputes over items — so you're never composing these under stress.</p></div>
+        <div class="value">$9 value</div>
+      </div>
+    </div>
+    <div class="stack-total">
+      <div class="label">Buy separately, that's $44 in tools.</div>
+      <div class="price-block"><span class="was">$44</span><span class="now">$27</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="angle">
+  <div class="wrap angle-grid">
+    <div class="angle-copy">
+      <span class="eyebrow">Not sure where you stand yet?</span>
+      <h2>Answer 5 quick questions, get a plan built for your situation</h2>
+      <p>Whether you're flying solo, coordinating with siblings, or dealing with a business and multiple properties — the free quiz routes you to the exact starting point in the toolkit, so you're not guessing which document to open first.</p>
+      <a class="quiz-cta" data-role="quiz-link" href="https://form.jotform.com/262025256495055">Take the free quiz →</a>
+    </div>
+    <div class="compare">
+      <div class="compare-row">
+        <div class="compare-col bad"><div class="compare-head">A generic PDF</div><p>Tells you what an executor generally has to do, in general terms, for a generic estate.</p></div>
+        <div class="compare-col good"><div class="compare-head">This toolkit</div><p>Tells you what to do this week, with the letters already written, for your specific situation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Before you buy</span>
+      <h2>Questions people ask first</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Is this legal advice?</summary>
+        <p>No. This toolkit organizes and paces the work so you always know your next step, and gives you templates to save time — it doesn't replace an estate attorney. Probate deadlines, executor compensation, and tax thresholds vary by state, so anything with a real legal or tax consequence is worth a call to an attorney.</p>
+      </details>
+      <details>
+        <summary>Does this work for my state?</summary>
+        <p>Yes — the checklist and letters are written to apply generally across states, with notes on the specific places state law varies (like probate filing deadlines) so you know when to check your local rules.</p>
+      </details>
+      <details>
+        <summary>What if there's no will?</summary>
+        <p>The toolkit still applies — it covers filing for Letters of Administration (the equivalent of Letters Testamentary when there's no will) and everything after that.</p>
+      </details>
+      <details>
+        <summary>What format do I get this in?</summary>
+        <p>Word documents (.docx) for the checklist, letters, and scripts, and an Excel spreadsheet (.xlsx) for the accounting tracker — all editable, so you can fill them in directly on your computer.</p>
+      </details>
+      <details>
+        <summary>What if I'm not officially the executor yet?</summary>
+        <p>Start with the checklist and quiz now — the earliest steps (securing the home, locating the will) don't require Letters Testamentary, so you can get moving before the paperwork catches up.</p>
+      </details>
+      <details>
+        <summary>What's your refund policy?</summary>
+        <p>All sales are final given the instant, downloadable nature of this product. If you run into a technical issue — a missing file or a broken download — email [YOUR_EMAIL_HERE] and we'll fix it right away.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="buy-now">
+  <div class="wrap">
+    <h2>Get organized this week, not eventually</h2>
+    <p>Everything above for one payment. Instant download after checkout.</p>
+    <div class="payhip-embed-page" data-key="zmxBp"></div>
+    <div class="guarantee">All sales final — technical issues fixed instantly at [YOUR_EMAIL_HERE]</div>
+  </div>
+</section>
+
+<footer class="wrap">
+  © 2026 The First 30 Days. Not a substitute for legal or tax advice.
+</footer>
+
+<script type="text/javascript" src="https://payhip.com/embed-page.js?v=24u68985"></script>
+</body>
+</html>
